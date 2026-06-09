@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portainer Test Stack - Dashboard</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons for premium look -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0d0e15;
+            --card-bg: rgba(25, 27, 44, 0.45);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary-glow: rgba(99, 102, 241, 0.15);
+            --accent-purple: #818cf8;
+            --accent-teal: #2dd4bf;
+            --accent-pink: #f43f5e;
+            --success: #10b981;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-glow: 0 0 25px rgba(99, 102, 241, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(45, 212, 191, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            flex: 1;
+        }
+
+        /* Header design */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.4));
+        }
+
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status-badge {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--success);
+            padding: 0.375rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+        }
+
+        .status-pulse {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Title block */
+        .intro {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .intro h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Glass Card style */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.25);
+            box-shadow: var(--shadow-md), var(--primary-glow);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--accent-purple);
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-purple);
+            border-color: rgba(99, 102, 241, 0.2);
+            transform: scale(1.05);
+        }
+
+        .card-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            word-break: break-all;
+            margin-top: auto;
+        }
+
+        .card-subtext {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Large Interactive Panel */
+        .interactive-section {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .interactive-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .instruction-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .panel-title i {
+            color: var(--accent-teal);
+        }
+
+        .steps {
+            list-style: none;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 32px;
+            bottom: -20px;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .step-num {
+            min-width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(45, 212, 191, 0.1);
+            border: 1px solid rgba(45, 212, 191, 0.2);
+            color: var(--accent-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            z-index: 2;
+        }
+
+        .step-content {
+            padding-top: 0.25rem;
+        }
+
+        .step-title {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .step-desc {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .step-desc code {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            font-family: monospace;
+            color: var(--accent-purple);
+            font-size: 0.8rem;
+        }
+
+        /* Ping Test Tool Panel */
+        .tool-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tool-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .btn-test {
+            background: linear-gradient(135deg, var(--accent-purple), #6366f1);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .btn-test:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45), var(--shadow-glow);
+        }
+
+        .btn-test:active {
+            transform: scale(0.98);
+        }
+
+        .ping-display {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .ping-result {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+        }
+
+        .ping-result span {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .ping-status {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .ping-status.success {
+            color: var(--accent-teal);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        footer a {
+            color: var(--accent-purple);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--accent-teal);
+            text-decoration: underline;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="logo-area">
+                <i class="fa-solid fa-cubes logo-icon"></i>
+                <span class="logo-title">StackTest.io</span>
+            </div>
+            <div class="status-badge">
+                <span class="status-pulse"></span>
+                <span>Contêiner Ativo</span>
+            </div>
+        </header>
+
+        <!-- INTRO -->
+        <div class="intro">
+            <h1>Ambiente de Teste Docker</h1>
+            <p>Seja bem-vindo à sua aplicação web rodando na VPS. Se você está vendo este painel, significa que a conectividade, build e publicação foram bem-sucedidos!</p>
+        </div>
+
+        <!-- DASHBOARD GRID -->
+        <div class="dashboard-grid">
+            <!-- HOSTNAME -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <div class="card-label">Hostname do Contêiner</div>
+                <div class="card-value" id="hostname">Carregando...</div>
+                <div class="card-subtext">Identificador único da instância</div>
+            </div>
+
+            <!-- OS -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+                <div class="card-label">Sistema Operacional</div>
+                <div class="card-value" id="os">Carregando...</div>
+                <div class="card-subtext">SO interno da imagem Docker</div>
+            </div>
+
+            <!-- RUNTIME -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-brands fa-python"></i>
+                </div>
+                <div class="card-label">Python Runtime</div>
+                <div class="card-value" id="python-version">Carregando...</div>
+                <div class="card-subtext">Versão ativa do interpretador</div>
+            </div>
+
+            <!-- UPTIME -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div class="card-label">Uptime do App</div>
+                <div class="card-value" id="uptime">Carregando...</div>
+                <div class="card-subtext">Tempo desde a última inicialização</div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE SECTION -->
+        <div class="interactive-section">
+            <!-- INSTRUCTIONS -->
+            <div class="instruction-panel">
+                <h2 class="panel-title">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Guia de Implantação no Portainer
+                </h2>
+                <ul class="steps">
+                    <li class="step-item">
+                        <span class="step-num">1</span>
+                        <div class="step-content">
+                            <h4 class="step-title">Subir para o GitHub</h4>
+                            <p class="step-desc">Crie um repositório git público (ou privado) no GitHub e envie estes arquivos locais: <code>git init && git add . && git commit -m "first commit" && git push origin main</code>.</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-num">2</span>
+                        <div class="step-content">
+                            <h4 class="step-title">Criar a Stack no Portainer</h4>
+                            <p class="step-desc">No Portainer da VPS, acesse <strong>Stacks</strong> > <strong>Add Stack</strong>. Selecione a opção <strong>Repository</strong> para puxar do Git.</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-num">3</span>
+                        <div class="step-content">
+                            <h4 class="step-title">Configurar Repositório Git</h4>
+                            <p class="step-desc">Insira a URL do repositório GitHub. Se for privado, configure sua credencial do GitHub (Personal Access Token). No campo de arquivo, mantenha <code>docker-compose.yml</code>.</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-num">4</span>
+                        <div class="step-content">
+                            <h4 class="step-title">Deploy e Acesso</h4>
+                            <p class="step-desc">Clique em <strong>Deploy the stack</strong>. Após finalizar, abra seu navegador no Windows 10 e acesse <code>http://IP_DA_SUA_VPS:8000</code>.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- PING TOOL -->
+            <div class="tool-panel">
+                <div>
+                    <h2 class="panel-title">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        Teste de Latência
+                    </h2>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">
+                        Faça uma requisição ao backend para testar o tempo de resposta entre o seu navegador no Windows 10 e o Docker na VPS.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="ping-display">
+                        <div id="ping-placeholder" style="color: var(--text-secondary); font-size: 0.875rem;">
+                            Aguardando clique no botão...
+                        </div>
+                        <div id="ping-number" class="ping-result" style="display: none;">
+                            <span id="ping-val">0</span><span>ms</span>
+                        </div>
+                        <div id="ping-status-msg" class="ping-status" style="display: none;">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Sucesso</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-test" id="btn-ping" onclick="runPingTest()">
+                        <span class="spinner" id="ping-spinner"></span>
+                        <span id="btn-text"><i class="fa-solid fa-bolt"></i> Testar Conexão</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Projeto de teste para Deploy via Git com Portainer. Desenvolvido para demonstração.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.75rem;">Hora do Servidor: <span id="server-time" style="color: var(--accent-purple);">Carregando...</span> | Ambiente: <span id="env-mode" style="color: var(--accent-teal);">Docker</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Função para carregar as informações da API
+        async function fetchSystemInfo() {
+            try {
+                const response = await fetch('/api/info');
+                if (!response.ok) throw new Error('Falha ao obter informações do servidor');
+                const data = await response.json();
+                
+                document.getElementById('hostname').innerText = data.hostname;
+                document.getElementById('os').innerText = data.os;
+                document.getElementById('python-version').innerText = 'Python ' + data.python_version;
+                document.getElementById('uptime').innerText = data.uptime;
+                document.getElementById('server-time').innerText = data.server_time;
+                document.getElementById('env-mode').innerText = data.environment;
+            } catch (error) {
+                console.error(error);
+                // Fallback caso ocorra erro localmente antes de iniciar a API
+                document.getElementById('hostname').innerText = 'Erro ao carregar';
+                document.getElementById('os').innerText = 'Erro ao carregar';
+                document.getElementById('python-version').innerText = 'Erro ao carregar';
+                document.getElementById('uptime').innerText = 'Erro ao carregar';
+            }
+        }
+
+        // Executar teste de ping
+        async function runPingTest() {
+            const btn = document.getElementById('btn-ping');
+            const spinner = document.getElementById('ping-spinner');
+            const btnText = document.getElementById('btn-text');
+            const placeholder = document.getElementById('ping-placeholder');
+            const resultDiv = document.getElementById('ping-number');
+            const statusDiv = document.getElementById('ping-status-msg');
+            const pingVal = document.getElementById('ping-val');
+
+            // Habilitar estado de carregamento
+            btn.disabled = true;
+            spinner.style.display = 'block';
+            btnText.style.display = 'none';
+
+            const startTime = performance.now();
+
+            try {
+                const response = await fetch('/api/ping');
+                if (!response.ok) throw new Error('Erro de rede');
+                
+                const endTime = performance.now();
+                const duration = Math.round(endTime - startTime);
+                
+                // Mostrar resultados
+                placeholder.style.display = 'none';
+                resultDiv.style.display = 'flex';
+                statusDiv.style.display = 'flex';
+                
+                pingVal.innerText = duration;
+                
+                // Animar número
+                pingVal.style.animation = 'none';
+                pingVal.offsetHeight; // Trigger reflow
+                pingVal.style.animation = 'pulse 0.5s ease-out';
+                
+                // Atualizar o uptime e a hora do servidor também
+                fetchSystemInfo();
+                
+            } catch (error) {
+                placeholder.style.display = 'block';
+                placeholder.innerText = 'Falha na conexão: ' + error.message;
+                placeholder.style.color = '#f43f5e';
+                resultDiv.style.display = 'none';
+                statusDiv.style.display = 'none';
+            } finally {
+                // Restaurar botão
+                btn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.style.display = 'block';
+            }
+        }
+
+        // Atualizar informações ao abrir a página
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchSystemInfo();
+            // Atualizar o uptime a cada 10 segundos
+            setInterval(fetchSystemInfo, 10000);
+        });
+    </script>
+</body>
+</html>

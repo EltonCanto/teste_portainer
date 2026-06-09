@@ -1,0 +1,19 @@
+# Caches do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambiente Virtual local
+venv/
+.venv/
+env/
+ENV/
+
+# IDEs e configurações locais
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker local (se houver caches)
+.dockerignore

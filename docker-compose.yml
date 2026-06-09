@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  teste-web:
+    container_name: teste_portainer_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    restart: always
+    environment:
+      - ENV_MODE=Produção (Docker/Portainer Stack)
