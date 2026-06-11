@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portainer Test Stack - Dashboard</title>
-    
+
     <!-- Google Fonts: Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome Icons for premium look -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -39,7 +40,7 @@
         body {
             font-family: 'Outfit', sans-serif;
             background-color: var(--bg-color);
-            background-image: 
+            background-image:
                 radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
                 radial-gradient(circle at 90% 80%, rgba(45, 212, 191, 0.08) 0%, transparent 40%);
             background-attachment: fixed;
@@ -116,9 +117,20 @@
         }
 
         @keyframes pulse {
-            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+            0% {
+                transform: scale(0.9);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+
+            70% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                transform: scale(0.9);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
         }
 
         /* Title block */
@@ -462,10 +474,13 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
@@ -484,7 +499,8 @@
         <!-- INTRO -->
         <div class="intro">
             <h1>Ambiente de Teste Docker</h1>
-            <p>Seja bem-vindo à sua aplicação web rodando na VPS. Se você está vendo este painel, significa que a conectividade, build e publicação foram bem-sucedidos!</p>
+            <p>Seja bem-vindo à sua aplicação web rodando na VPS. Se você está vendo este painel, significa que a
+                conectividade, build e publicação foram bem-sucedidos!</p>
         </div>
 
         <!-- DASHBOARD GRID -->
@@ -543,28 +559,35 @@
                         <span class="step-num">1</span>
                         <div class="step-content">
                             <h4 class="step-title">Subir para o GitHub</h4>
-                            <p class="step-desc">Crie um repositório git público (ou privado) no GitHub e envie estes arquivos locais: <code>git init && git add . && git commit -m "first commit" && git push origin main</code>.</p>
+                            <p class="step-desc">Crie um repositório git público (ou privado) no GitHub e envie estes
+                                arquivos locais:
+                                <code>git init && git add . && git commit -m "first commit" && git push origin main</code>.
+                            </p>
                         </div>
                     </li>
                     <li class="step-item">
                         <span class="step-num">2</span>
                         <div class="step-content">
                             <h4 class="step-title">Criar a Stack no Portainer</h4>
-                            <p class="step-desc">No Portainer da VPS, acesse <strong>Stacks</strong> > <strong>Add Stack</strong>. Selecione a opção <strong>Repository</strong> para puxar do Git.</p>
+                            <p class="step-desc">No Portainer da VPS, acesse <strong>Stacks</strong> > <strong>Add
+                                    Stack</strong>. Selecione a opção <strong>Repository</strong> para puxar do Git.</p>
                         </div>
                     </li>
                     <li class="step-item">
                         <span class="step-num">3</span>
                         <div class="step-content">
                             <h4 class="step-title">Configurar Repositório Git</h4>
-                            <p class="step-desc">Insira a URL do repositório GitHub. Se for privado, configure sua credencial do GitHub (Personal Access Token). No campo de arquivo, mantenha <code>docker-compose.yml</code>.</p>
+                            <p class="step-desc">Insira a URL do repositório GitHub. Se for privado, configure sua
+                                credencial do GitHub (Personal Access Token). No campo de arquivo, mantenha
+                                <code>docker-compose.yml</code>.</p>
                         </div>
                     </li>
                     <li class="step-item">
                         <span class="step-num">4</span>
                         <div class="step-content">
                             <h4 class="step-title">Deploy e Acesso</h4>
-                            <p class="step-desc">Clique em <strong>Deploy the stack</strong>. Após finalizar, abra seu navegador no Windows 10 e acesse <code>http://IP_DA_SUA_VPS:8000</code>.</p>
+                            <p class="step-desc">Clique em <strong>Deploy the stack</strong>. Após finalizar, abra seu
+                                navegador no Windows 10 e acesse <code>http://IP_DA_SUA_VPS:8080</code>.</p>
                         </div>
                     </li>
                 </ul>
@@ -578,7 +601,8 @@
                         Teste de Latência
                     </h2>
                     <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5;">
-                        Faça uma requisição ao backend para testar o tempo de resposta entre o seu navegador no Windows 10 e o Docker na VPS.
+                        Faça uma requisição ao backend para testar o tempo de resposta entre o seu navegador no Windows
+                        10 e o Docker na VPS.
                     </p>
                 </div>
 
@@ -607,7 +631,9 @@
         <!-- FOOTER -->
         <footer>
             <p>Projeto de teste para Deploy via Git com Portainer. Desenvolvido para demonstração.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.75rem;">Hora do Servidor: <span id="server-time" style="color: var(--accent-purple);">Carregando...</span> | Ambiente: <span id="env-mode" style="color: var(--accent-teal);">Docker</span></p>
+            <p style="margin-top: 0.5rem; font-size: 0.75rem;">Hora do Servidor: <span id="server-time"
+                    style="color: var(--accent-purple);">Carregando...</span> | Ambiente: <span id="env-mode"
+                    style="color: var(--accent-teal);">Docker</span></p>
         </footer>
     </div>
 
@@ -618,7 +644,7 @@
                 const response = await fetch('/api/info');
                 if (!response.ok) throw new Error('Falha ao obter informações do servidor');
                 const data = await response.json();
-                
+
                 document.getElementById('hostname').innerText = data.hostname;
                 document.getElementById('os').innerText = data.os;
                 document.getElementById('python-version').innerText = 'Python ' + data.python_version;
@@ -655,25 +681,25 @@
             try {
                 const response = await fetch('/api/ping');
                 if (!response.ok) throw new Error('Erro de rede');
-                
+
                 const endTime = performance.now();
                 const duration = Math.round(endTime - startTime);
-                
+
                 // Mostrar resultados
                 placeholder.style.display = 'none';
                 resultDiv.style.display = 'flex';
                 statusDiv.style.display = 'flex';
-                
+
                 pingVal.innerText = duration;
-                
+
                 // Animar número
                 pingVal.style.animation = 'none';
                 pingVal.offsetHeight; // Trigger reflow
                 pingVal.style.animation = 'pulse 0.5s ease-out';
-                
+
                 // Atualizar o uptime e a hora do servidor também
                 fetchSystemInfo();
-                
+
             } catch (error) {
                 placeholder.style.display = 'block';
                 placeholder.innerText = 'Falha na conexão: ' + error.message;
@@ -696,4 +722,5 @@
         });
     </script>
 </body>
+
 </html>
